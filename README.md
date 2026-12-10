@@ -1,17 +1,44 @@
-# outspotted
+# outspotted-web
 
-A new Flutter project.
+Marketing website for the OutSpotted nightlife discovery app, built with Flutter web.
 
-## Getting Started
+```
+lib/
+├── main.dart                  # app entry, theme, page scaffold and scroll-to-section nav
+├── theme/app_colors.dart      # brand colours (match the app's lib/constants/app_colors.dart) + breakpoints
+├── widgets/
+│   ├── common.dart            # Logo, buttons, cards, section layout helpers, live dot
+│   └── phone_mockup.dart      # illustrative phone showing the map and "Happening Now" card
+└── sections/                  # header, hero, features, how it works, pricing, download + footer
+assets/
+├── fonts/                     # Montserrat (bundled, no runtime font fetching)
+└── images/logo-mark.svg
+web/                           # HTML shell, favicon, PWA icons and manifest
+```
 
-This project is a starting point for a Flutter application.
+## Run locally
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter run -d chrome
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Test
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter test
+```
+
+## Build and deploy
+
+```sh
+flutter build web --release
+```
+
+Upload the contents of `build/web/` to any static host (Firebase Hosting, Netlify, Vercel, GitHub Pages, S3).
+
+## Before launch
+
+- Hook the App Store / Google Play buttons in `lib/sections/download_section.dart` up to the real store listings
+  (they currently show a "coming soon" message).
+- Pricing in `lib/sections/pricing_section.dart` mirrors `assets/data/packages.json` in the app repo; update both together.
